@@ -1,0 +1,337 @@
+<!--
+Portfolio Template (single-file)
+Instructions:
+1. Replace the placeholder images in /images/ (project1.png ... project10.png) with your GitHub screenshots.
+   - Take screenshots of each repo's README or live demo (use cropping to show project title, description, and tech stack).
+   - Name them project1.png, project2.png, ... project10.png and put them in an /images/ folder next to this HTML file.
+2. Edit the <meta> and 'hero' text to reflect your name, role, and contact links (GitHub, LinkedIn, Email).
+3. Update the project cards: change title, description, tech tags and repo/live links.
+4. Host on GitHub Pages by creating a repo (e.g., tehilla-portfolio) and pushing this file as index.html.
+
+Notes on screenshots: crop to 16:9 or square, show a clear snapshot of your README or app UI, include a small overlay for the repo name if needed.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tehilla — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#98a0b3;--accent:#7c3aed}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial;background:linear-gradient(180deg,#071124 0%, #081425 100%);color:#e6eef8;margin:0;padding:32px}
+    .container{max-width:1100px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .brand{display:flex;gap:16px;align-items:center}
+    .avatar{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#3b82f6);display:flex;align-items:center;justify-content:center;font-weight:700}
+    h1{margin:0;font-size:22px}
+    p.lead{margin:4px 0 0;color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    @media(max-width:880px){.grid{grid-template-columns:1fr}}
+
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .proj-img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .proj-title{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tag{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;font-size:12px;color:var(--muted)}
+    .cta{display:inline-block;margin-top:12px;padding:8px 12px;border-radius:8px;background:linear-gradient(90deg,var(--accent),#2563eb);color:white;text-decoration:none;font-weight:600}
+
+    .hero{display:flex;gap:20px;align-items:center}
+    .hero .left{flex:1}
+    .hero .right{width:220px}
+    .resume{display:inline-block;margin-top:12px;padding:8px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--muted);text-decoration:none}
+
+    footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+     /* ===== Mobile Responsiveness & Hamburger Menu ===== */
+@media (max-width: 700px) {
+  body {
+    padding: 16px;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .brand {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* Hide resume link initially and use hamburger */
+  .resume {
+    display: none;
+  }
+
+  /* Hamburger icon */
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 26px;
+    height: 22px;
+    cursor: pointer;
+  }
+  .hamburger span {
+    background: var(--muted);
+    height: 3px;
+    border-radius: 3px;
+    transition: 0.3s;
+  }
+
+  /* Menu (resume button) container */
+  .mobile-menu {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .mobile-menu a {
+    display: inline-block;
+    padding: 10px 0;
+    text-decoration: none;
+    color: var(--muted);
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* When active */
+  .mobile-menu.active {
+    display: flex;
+    animation: fadeIn 0.3s ease-in;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-5px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  /* Grid scaling */
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero .right {
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 1.3rem;
+  }
+
+  p.lead {
+    font-size: 0.9rem;
+  }
+
+  .cta {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="avatar">T</div>
+        <div>
+          <h1>Tehilla Odjoji — Full‑Stack Developer</h1>
+          <p class="lead">HTML • CSS • JavaScript • PHP • Python  — Building secure, interactive apps</p>
+        </div>
+      </div>
+
+      <div class="hamburger" onclick="toggleMenu()">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="resume.pdf" download>Download Resume</a>
+</div>
+
+      <div>
+        <a class="resume" href="/resume.pdf" download>Download Resume</a>
+      </div>
+    </header>
+
+    <section class="hero card" style="margin-bottom:18px">
+      <div class="left">
+        <h2 style="margin:0 0 6px">Featured Projects — Top 10</h2>
+        <p class="lead">Below are the projects I maintain. Click view to open the GitHub repo or live demo.</p>
+      </div>
+      <div class="right">
+        <div style="font-size:13px;color:var(--muted)">Contact</div>
+        <div style="margin-top:8px">📧 <a href="mailto:odjojitehilla@gmail.com" style="color:inherit">odjojitehilla@gmail.com</a></div>
+        <div style="margin-top:6px">🔗 <a href="https://github.com/TEHILLA-22" style="color:inherit">github.com/TEHILLA-22</a></div>
+      </div>
+    </section>
+
+    <!-- Projects grid: replace images/src, titles, descriptions, and links -->
+    <main class="grid">
+      <!-- Project 1 -->
+      <article class="card">
+        <img class="proj-img" src="images/dangote.png" alt="Dangote project screenshot" />
+        <div class="proj-title">
+          <strong>Dangote</strong>
+          <a class="cta" href="https://github.com/TEHILLA-22/dangote" target="_blank">View</a>
+        </div>
+        <div class="tags">
+          <span class="tag">React</span>
+          <span class="tag">Tailwind</span>
+          <span class="tag">E‑commerce</span>
+        </div>
+        <p class="lead" style="margin-top:10px;color:var(--muted)">A full‑featured e‑commerce demo showcasing product catalog, cart, and admin dashboard.</p>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="card">
+        <img class="proj-img" src="images/bible.png" alt="Bible project screenshot" />
+        <div class="proj-title">
+          <strong>Bible</strong>
+          <a class="cta" href="https://github.com/TEHILLA-22/bible" target="_blank">View</a>
+        </div>
+        <div class="tags">
+          <span class="tag">HTML</span>
+          <span class="tag">JavaScript</span>
+        </div>
+        <p class="lead" style="margin-top:10px;color:var(--muted)">A scripture lookup app with search, bookmarking, and responsive UI.</p>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="card">
+        <img class="proj-img" src="images/diction.png" alt="Dictionary project screenshot" />
+        <div class="proj-title">
+          <strong>Dictionary</strong>
+          <a class="cta" href="https://github.com/TEHILLA-22/dictionary" target="_blank">View</a>
+        </div>
+        <div class="tags">
+          <span class="tag">API</span>
+          <span class="tag">JavaScript</span>
+        </div>
+        <p class="lead" style="margin-top:10px;color:var(--muted)">Lookup definitions, pronunciations, and examples using a public dictionary API.</p>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="card">
+        <img class="proj-img" src="images/chronicles.png" alt="TheChronicles screenshot" />
+        <div class="proj-title">
+          <strong>TheChronicles</strong>
+          <a class="cta" href="https://github.com/TEHILLA-22/thechronicles" target="_blank">View</a>
+        </div>
+        <div class="tags">
+          <span class="tag">Blog</span>
+          <span class="tag">ripple js</span>
+        </div>
+        <p class="lead" style="margin-top:10px;color:var(--muted)">The real definition of world power. Wait and watch what we are cooking</p>
+      </article>
+
+      <!-- Project 5 -->
+      <article class="card">
+        <img class="proj-img" src="images/saphire.png" alt="SapphireGold screenshot" />
+        <div class="proj-title">
+          <strong>SapphireGold</strong>
+          <a class="cta" href="https://github.com/Daniel-20051/sapphire-gold.git" target="_blank">View</a>
+        </div>
+        <div class="tags">
+          <span class="tag">typescript</span>
+          <span class="tag">UI</span>
+        </div>
+        <p class="lead" style="margin-top:10px;color:var(--muted)">A modern school landing site with high interactivity and responsiveness.</p>
+      </article>
+
+      <!-- Project 6 -->
+      <article class="card">
+        <img class="proj-img" src="images/anonym.png" alt="Tehillz_Anonymous screenshot" />
+        <div class="proj-title">
+          <strong>Tehillz_Anonymous</strong>
+          <a class="cta" href="https://github.com/TEHILLA-22/Tehillz_Annonymous" target="_blank">View</a>
+        </div>
+        <div class="tags">
+          <span class="tag">html and css</span>
+          <span class="tag">Js</span>
+        </div>
+        <p class="lead" style="margin-top:10px;color:var(--muted)">A small social app prototype with anonymous posting and comment threads.</p>
+      </article>
+
+      <!-- Project 7 -->
+      <article class="card">
+        <img class="proj-img" src="images/constitution.png" alt="Constitution screenshot" />
+        <div class="proj-title">
+          <strong>Constitution</strong>
+          <a class="cta" href="https://tehilla-22.github.io/constitution" target="_blank">View</a>
+        </div>
+        <div class="tags">
+          <span class="tag">Content</span>
+          <span class="tag">HTML</span>
+        </div>
+        <p class="lead" style="margin-top:10px;color:var(--muted)">A searchable legal document viewer with pagination and bookmarks.</p>
+      </article>
+
+      <!-- Project 8 -->
+      <article class="card">
+        <img class="proj-img" src="images/newguard.png" alt="NewGuardSecurity screenshot" />
+        <div class="proj-title">
+          <strong>NewGuardSecurity</strong>
+          <a class="cta" href="https://newguardsecurity.kesug.com" target="_blank">Live</a>
+        </div>
+        <div class="tags">
+          <span class="tag">Security</span>
+          <span class="tag">Website</span>
+        </div>
+        <p class="lead" style="margin-top:10px;color:var(--muted)">Security service landing page and booking form. (Hosted on kesug.com)</p>
+      </article>
+
+      <!-- Project 9 -->
+      <article class="card">
+        <img class="proj-img" src="images/shop.png" alt="Project 9" />
+        <div class="proj-title">
+          <strong>Project 9</strong>
+          <a class="cta" href="#" target="_blank">View</a>
+        </div>
+        <div class="tags">
+          <span class="tag">ripple js</span>
+        </div>
+        <p class="lead" style="margin-top:10px;color:var(--muted)">A real-time shopping website showing the essence of security </p>
+      </article>
+
+      <!-- Project 10 -->
+      <article class="card">
+        <img class="proj-img" src="images/project10.png" alt="Project 10" />
+        <div class="proj-title">
+          <strong>Project 10</strong>
+          <a class="cta" href="#" target="_blank">View</a>
+        </div>
+        <div class="tags">
+          <span class="tag">PHP</span>
+        </div>
+        <p class="lead" style="margin-top:10px;color:var(--muted)">Short description for project 10. Replace with real text.</p>
+      </article>
+
+      <p>Checkout full repository on <a href="https://github.com/TEHILLA-22" style="color:inherit">github.com/TEHILLA-22</a> </p>
+    </main>
+
+    <footer>
+      Powered by Tehilla • <a href="https://github.com/TEHILLA-22" style="color:inherit">github.com/TEHILLA-22</a>
+    </footer>
+  </div>
+
+  <script>
+function toggleMenu() {
+  document.getElementById("mobileMenu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
